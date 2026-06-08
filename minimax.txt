@@ -1,0 +1,58 @@
+#include<stdio.h>
+#include<conio.h>
+
+int minimax(int d,int node,int max,int val[20],int h)
+{
+int a,b;
+
+if(d==h)
+return val[node];
+
+if(max==1)
+{
+a=minimax(d+1,node*2,0,val,h);
+b=minimax(d+1,node*2+1,0,val,h);
+
+if(a>b)
+return a;
+else
+return b;
+}
+else
+{
+a=minimax(d+1,node*2,1,val,h);
+b=minimax(d+1,node*2+1,1,val,h);
+
+if(a<b)
+return a;
+else
+return b;
+}
+}
+
+void main()
+{
+int val[20];
+int i,h,n,res;
+
+clrscr();
+
+printf("enter height of tree: ");
+scanf("%d",&h);
+
+n=1;
+
+for(i=0;i<h;i++)
+n=n*2;
+
+printf("enter terminal values:\n");
+
+for(i=0;i<n;i++)
+scanf("%d",&val[i]);
+
+res=minimax(0,0,1,val,h);
+
+printf("\noptimal value = %d",res);
+
+getch();
+}

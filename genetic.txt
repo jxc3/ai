@@ -1,0 +1,59 @@
+#include<stdio.h>
+#include<conio.h>
+
+void main() {
+    int pop[4][5];
+    int fit[4];
+    int i, j;
+    clrscr();
+    printf("enter 4 chromosomes (5 bits each):\n");
+    for(i = 0; i < 4; i++) {
+        printf("p%d: ", i + 1);
+        for(j = 0; j < 5; j++) {
+            scanf("%d", &pop[i][j]);
+        }
+    }
+    printf("\n--- initial generation ---\n");
+    for(i = 0; i < 4; i++) {
+        fit[i] = 0;
+        for(j = 0; j < 5; j++) {
+            fit[i] += pop[i][j];
+        }
+        printf("chrom %d: ", i + 1);
+        for(j = 0; j < 5; j++) {
+            printf("%d ", pop[i][j]);
+        }
+        printf("| fitness: %d\n", fit[i]);
+    }
+    printf("\n--- performing crossover (p1 x p2) ---\n");
+    for(j = 0; j < 2; j++) {
+        pop[2][j] = pop[0][j];
+        pop[3][j] = pop[1][j];
+    }
+    for(j = 2; j < 5; j++) {
+        pop[2][j] = pop[1][j];
+        pop[3][j] = pop[0][j];
+    }
+    printf("child 1: ");
+    for(j = 0; j < 5; j++) printf("%d ", pop[2][j]);
+    printf("\nchild 2: ");
+    for(j = 0; j < 5; j++) printf("%d ", pop[3][j]);
+    printf("\n\n--- performing mutation on child 1 ---\n");
+    if(pop[2][4] == 0) pop[2][4] = 1;
+    else pop[2][4] = 0;
+    printf("mutated child 1: ");
+    for(j = 0; j < 5; j++) printf("%d ", pop[2][j]);
+    printf("\n\n--- next generation population ---\n");
+    for(i = 0; i < 4; i++) {
+        fit[i] = 0;
+        for(j = 0; j < 5; j++) {
+            fit[i] += pop[i][j];
+        }
+        printf("chrom %d: ", i + 1);
+        for(j = 0; j < 5; j++) {
+            printf("%d ", pop[i][j]);
+        }
+        printf("| fitness: %d\n", fit[i]);
+    }
+    getch();
+}

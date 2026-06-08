@@ -1,0 +1,42 @@
+#include<stdio.h>
+#include<conio.h>
+
+void main()
+{
+int n,i,j,temp;
+int node[20],h[20];
+
+clrscr();
+
+printf("enter number of nodes: ");
+scanf("%d",&n);
+
+printf("enter node and heuristic value:\n");
+
+for(i=0;i<n;i++)
+scanf("%d%d",&node[i],&h[i]);
+
+for(i=0;i<n-1;i++)
+{
+for(j=i+1;j<n;j++)
+{
+if(h[i]>h[j])
+{
+temp=h[i];
+h[i]=h[j];
+h[j]=temp;
+
+temp=node[i];
+node[i]=node[j];
+node[j]=temp;
+}
+}
+}
+
+printf("\nnode\theuristic\n");
+
+for(i=0;i<n;i++)
+printf("%d\t%d\n",node[i],h[i]);
+
+getch();
+}

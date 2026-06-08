@@ -1,0 +1,42 @@
+#include<stdio.h>
+#include<conio.h>
+
+void main()
+{
+int n,i,current,next;
+int h[20];
+
+clrscr();
+
+printf("enter number of states: ");
+scanf("%d",&n);
+
+printf("enter heuristic values:\n");
+
+for(i=0;i<n;i++)
+scanf("%d",&h[i]);
+
+current=0;
+
+printf("\npath:\n");
+printf("state %d h=%d\n",current,h[current]);
+
+while(current<n-1)
+{
+next=current+1;
+
+if(h[next]<h[current])
+{
+current=next;
+printf("state %d h=%d\n",current,h[current]);
+}
+else
+{
+break;
+}
+}
+
+printf("\nbest state = %d",current);
+
+getch();
+}

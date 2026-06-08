@@ -1,0 +1,62 @@
+#include<stdio.h>
+#include<conio.h>
+
+int alphabeta(int depth, int nodeindex, int ismax, int values[], int alpha, int beta) {
+    int bestval, i, val;
+    
+    if (depth == 3) {
+        return values[nodeindex];
+    }
+    
+    if (ismax) {
+        bestval = -10000;
+        for (i = 0; i < 2; i++) {
+            val = alphabeta(depth + 1, nodeindex * 2 + i, 0, values, alpha, beta);
+            if (val > bestval) {
+                bestval = val;
+            }
+            if (bestval > alpha) {
+                alpha = bestval;
+            }
+            if (beta <= alpha) {
+                printf("pruning occurred at depth %d, node %d for alpha=%d, beta=%d\n", depth, nodeindex, alpha, beta);
+                break;
+            }
+        }
+        return bestval;
+    } else {
+        bestval = 10000;
+        for (i = 0; i < 2; i++) {
+            val = alphabeta(depth + 1, nodeindex * 2 + i, 1, values, alpha, beta);
+            if (val < bestval) {
+                bestval = val;
+            }
+            if (bestval < beta) {
+                beta = bestval;
+            }
+            if (beta <= alpha) {
+                printf("pruning occurred at depth %d, node %d for alpha=%d, beta=%d\n", depth, nodeindex, alpha, beta);
+                break;
+            }
+        }
+        return bestval;
+    }
+}
+
+void main() {
+    int values[8];
+    int i, res;
+    
+    clrscr();
+    printf("enter 8 leaf node values for a depth-3 binary tree:\n");
+    for(i = 0; i < 8; i++) {
+        printf("leaf %d: ", i);
+        scanf("%d", &values[i]);
+    }
+    
+    printf("\nrunning alpha-beta pruning...\n\n");
+    res = alphabeta(0, 0, 1, values, -10000, 10000);
+    printf("\noptimal value is: %d\n", res);
+    
+    getch();
+}

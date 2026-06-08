@@ -1,0 +1,46 @@
+#include<stdio.h>
+#include<conio.h>
+
+int a[20][20],v[20],n;
+
+void dfs(int u)
+{
+int i;
+
+printf("%d ",u);
+
+v[u]=1;
+
+for(i=0;i<n;i++)
+{
+if(a[u][i]==1 && v[i]==0)
+dfs(i);
+}
+}
+
+void main()
+{
+int i,j,s;
+
+clrscr();
+
+printf("enter number of vertices: ");
+scanf("%d",&n);
+
+printf("enter adjacency matrix:\n");
+
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+scanf("%d",&a[i][j]);
+}
+
+printf("enter starting vertex: ");
+scanf("%d",&s);
+
+printf("\ndfs traversal: ");
+
+dfs(s);
+
+getch();
+}
